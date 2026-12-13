@@ -1,0 +1,26 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
+  "mcpServers": {
+    "coouvrage": {
+      "type": "streamable-http",
+      "url": "https://coouvrage.com/api/mcp",
+      "extensions": {
+        "com.openai": {
+          "auth": {
+            "type": "oauth",
+            "authorizationUrl": "https://app.base44.com/oauth/app-mcp/coouvrage.com/authorize",
+            "tokenUrl": "https://app.base44.com/oauth/token",
+            "registrationUrl": "https://app.base44.com/oauth/register",
+            "client": {
+              "mode": "dcr"
+            },
+            "defaultScopes": [
+              "app:mcp",
+              "offline"
+            ]
+          }
+        }
+      }
+    }
+  }
+}
