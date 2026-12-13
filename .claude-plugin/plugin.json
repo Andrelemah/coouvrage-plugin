@@ -8,7 +8,19 @@
     "url": "https://coouvrage.com"
   },
   "homepage": "https://coouvrage.com/en/connector",
+  "repository": "https://github.com/Andrelemah/coouvrage-plugin",
+  "documentationUrl": "https://coouvrage.com/en/connector",
+  "supportUrl": "https://coouvrage.com/en/support",
   "privacyPolicyUrl": "https://coouvrage.com/privacy",
+  "termsOfServiceUrl": "https://coouvrage.com/conditions",
   "license": "MIT",
-  "keywords": ["coouvrage", "collaboration", "team", "decisions", "deliverable", "missions", "milo"]
+  "keywords": [
+    "coouvrage",
+    "collaboration",
+    "team",
+    "decisions",
+    "deliverable",
+    "missions",
+    "milo"
+  ]
 }
