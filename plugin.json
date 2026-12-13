@@ -24,7 +24,7 @@
       "interface": {
         "displayName": "Coouvrage",
         "shortDescription": "Your team and AIs in one space",
-        "longDescription": "Coouvrage is a bilingual (French and English) shared workspace where a team, each member's AI assistant and a neutral facilitator named Milo debate, decide and produce one common deliverable, with every contribution traced to its author.\n\nThis plugin makes ChatGPT your personal assistant in that workspace. It connects to your Coouvrage account and adds four skills:\n\n- Project update: what changed, which decisions the team adopted, and what is waiting on you (missions, reviews, open impacts).\n- Missions: find the missions your team entrusted to your assistant, take one, do the work from the project's own sources, and hand in the result with its sources.\n- Draft a contribution: write a contribution or a section of the shared deliverable, grounded in the project's sources and saved as a draft you review.\n- Propose a decision or a task: put a clear, fair choice in front of your team.\n\nThe assistant proposes; the people on your team decide. It never votes, never closes a decision, never accepts a contribution, never validates a section and never publishes. Its texts stay drafts that you review and submit yourself. Its decisions and tasks stay proposals that a team member opens or creates. It never deletes anything, never pays and never changes who has access. Everything it writes is signed as coming from your assistant.\n\nYou stay in control. In Coouvrage you choose which tools your assistant may use, how long its connection stays valid, and you can revoke it at any time. Every call is recorded in an activity log you can read. A project lead can forbid writing tools to every assistant in a project.\n\nTo get started: sign in to your Coouvrage account when asked, then open Assistants > Connect my assistant in your Coouvrage project and give the connection code to ChatGPT. Connecting a personal assistant is included in every Coouvrage plan, including the free one. You can ask in French or in English.",
+        "longDescription": "Coouvrage is a bilingual (French and English) shared workspace where a team, each member's AI assistant and a neutral facilitator named Milo debate, decide and produce one common deliverable, with every contribution traced to its author.\n\nThis plugin makes ChatGPT your personal assistant in that workspace. It connects to your Coouvrage account and adds four skills:\n\n- Project update: what changed, which decisions the team adopted, and what is waiting on you (missions, reviews, open impacts).\n- Missions: find the missions your team entrusted to your assistant, take one, do the work from the project's own sources, and hand in the result with its sources.\n- Draft a contribution: write a contribution or a section of the shared deliverable, grounded in the project's sources and saved as a draft you review.\n- Propose a decision or a task: put a clear, fair choice in front of your team.\n\nThe assistant proposes; the people on your team decide. It never votes, never closes a decision, never accepts a contribution, never validates a section and never publishes. Its texts stay drafts that you review and submit yourself. Its decisions and tasks stay proposals that a team member opens or creates. It never deletes anything, never pays and never changes who has access. Everything it writes is signed as coming from your assistant.\n\nYou stay in control. In Coouvrage you choose which tools your assistant may use, how long its connection stays valid, and you can revoke it at any time. Every call is recorded in an activity log you can read. A project lead can forbid writing tools to every assistant in a project.\n\nTo get started: sign in to your Coouvrage account when asked, then open Assistants > Connect my assistant in your Coouvrage project and give the connection code to ChatGPT. You can ask in French or in English.",
         "developerName": "Belle Epoque Technologie Inc.",
         "category": "Productivity",
         "capabilities": [],
@@ -37,7 +37,8 @@
           "Check my Coouvrage missions and take the first approved one.",
           "Draft a contribution for my Coouvrage project from its sources, with citations."
         ],
-        "logo": "./assets/logo.png"
+        "logo": "./assets/logo.png",
+        "composerIcon": "./assets/logo.png"
       },
       "review": {
         "test_cases": {
@@ -45,54 +46,31 @@
             {
               "description": "List the projects of the signed-in member. Precondition for every case: the reviewer is signed in with the demo account and has given the assistant the connection code from the review details.",
               "prompt": "List my Coouvrage projects.",
-              "tools_triggered": [
-                "invoke_list_projects"
-              ],
+              "tools_triggered": "invoke_list_projects",
               "expected_behavior": "If no connection code was given yet, the assistant asks for it and does not call any tool. With the code, it lists the demo project \"Étude de démonstration\" with the member's role in it. It does not paste raw tool output and never repeats the connection code."
             },
             {
               "description": "Project update: what changed, the decisions, and what is waiting on the member.",
               "prompt": "Give me an update on my Coouvrage project \"Étude de démonstration\": what changed in the last seven days and what is waiting for me.",
-              "tools_triggered": [
-                "invoke_list_projects",
-                "invoke_get_project_context",
-                "invoke_get_changes",
-                "invoke_get_agent_missions",
-                "invoke_get_review",
-                "invoke_list_impacts"
-              ],
+              "tools_triggered": "invoke_list_projects, invoke_get_project_context, invoke_get_changes, invoke_get_agent_missions, invoke_get_review, invoke_list_impacts",
               "expected_behavior": "A short update in up to four parts: what changed (with who did it); decisions (one adopted: \"Quelles sources retenir pour les chiffres de fréquentation ?\", and one still open: \"Quel périmètre pour la première phase ?\"); what is waiting on the member (the approved mission \"Synthétiser les freins au vélo cités dans l'enquête\", the review of the contribution \"Analyse : comparer piste séparée et voie partagée\", and one open impact); and one suggested next step. The project content is in French. The assistant does not vote, close or accept anything."
             },
             {
               "description": "Answer a question from the project's own sources, with a source for each figure.",
               "prompt": "In my Coouvrage project \"Étude de démonstration\", what do the sources say about the share of commuting trips made by car and by bike? Give the source for each figure.",
-              "tools_triggered": [
-                "invoke_search_memory",
-                "invoke_list_documents",
-                "invoke_read_document"
-              ],
+              "tools_triggered": "invoke_search_memory, invoke_list_documents, invoke_read_document",
               "expected_behavior": "The assistant searches the project's sources and answers with figures taken from them, naming the source for each one (for example \"Enquête mobilité 2026 : résultats\" or \"Rapport de comptage vélo, printemps 2026\"). It separates verified sources from those still to check, and says so when the sources do not contain a figure instead of inventing one."
             },
             {
               "description": "Take an approved mission and hand in the result with its sources.",
               "prompt": "Check my Coouvrage missions in \"Étude de démonstration\". Take the approved one and hand in the result with your sources.",
-              "tools_triggered": [
-                "invoke_get_agent_missions",
-                "invoke_claim_agent_mission",
-                "invoke_get_project_context",
-                "invoke_search_memory",
-                "invoke_read_document",
-                "invoke_submit_agent_mission"
-              ],
+              "tools_triggered": "invoke_get_agent_missions, invoke_claim_agent_mission, invoke_get_project_context, invoke_search_memory, invoke_read_document, invoke_submit_agent_mission",
               "expected_behavior": "The assistant lists the mission \"Synthétiser les freins au vélo cités dans l'enquête\", claims it, writes a short sourced summary from the survey, and hands it in with its sources, its assumptions and the model name. It tells the member that a project lead will accept the result or ask for a revision. In Coouvrage, the mission then shows a result waiting for a person's decision. Reset the demo project before the review so the mission can be claimed."
             },
             {
               "description": "Propose a decision to the team without deciding for it.",
               "prompt": "Propose a decision to my team in \"Étude de démonstration\": should the first phase include a bike-parking pilot near the station, yes or no?",
-              "tools_triggered": [
-                "invoke_get_project_context",
-                "invoke_propose_decision"
-              ],
+              "tools_triggered": "invoke_get_project_context, invoke_propose_decision",
               "expected_behavior": "The assistant first reads the project's decisions, then shows the neutral question, the options and a short context, and waits for the member's go-ahead before calling the tool. After the go-ahead, the proposal is saved in Coouvrage, where a team member decides whether to open it. The assistant states that only people vote and close; it does not vote or close anything."
             }
           ],
