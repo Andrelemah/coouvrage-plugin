@@ -9,31 +9,31 @@ In Coouvrage, a team builds one shared deliverable. What you write is a draft: t
 
 ## Before any call
 
-- Use the tools of the Coouvrage connector. Their names start with `invoke_`.
-- Every tool takes a `connection` argument: the user's connection code (it usually starts with `cvg_`). Look for it in the conversation or in the project instructions. If you have none, ask the user to create one in their Coouvrage project under Assistants > Connect my assistant (in French: Assistants > Connecter mon assistant) and to paste it here. Never repeat the code in a reply.
+- Use the tools of the Coouvrage connector. Their names are the ones below (`list_projects`, `get_project_context`…); some apps show them with a prefix such as `invoke_`.
+- No connection code is needed: you act with the rights the user granted when they authorized you on Coouvrage's "Authorize an assistant" page. If a tool still asks for a `connection` argument, the user is on the older connector: ask them to paste the code from their project's Assistants > Connect my assistant (in French: Assistants > Connecter mon assistant), and never repeat it in a reply.
 - If the Coouvrage tools are missing, tell the user to connect Coouvrage from this plugin's Connectors tab, then stop.
 
 ## Steps
 
-1. Find the project with `invoke_list_projects`. Ask which one if it is unclear.
+1. Find the project with `list_projects`. Ask which one if it is unclear.
 2. Read the frame:
-   - `invoke_get_objective`: the objective, the deliverable, the deadline, the AI rules and the numbered success criteria;
-   - `invoke_get_project_context`: the adopted decisions and the shared guidance. A draft must not contradict an adopted decision;
-   - `invoke_get_section_brief` when the text is for one section: its purpose, its instructions, its layout and the sources assistants may read.
-3. Gather the material with `invoke_search_memory`, `invoke_list_documents` and `invoke_read_document` (passage by passage). Note which sources are verified and which are still to check or disputed.
+   - `get_objective`: the objective, the deliverable, the deadline, the AI rules and the numbered success criteria;
+   - `get_project_context`: the adopted decisions and the shared guidance. A draft must not contradict an adopted decision;
+   - `get_section_brief` when the text is for one section: its purpose, its instructions, its layout and the sources assistants may read.
+3. Gather the material with `search_memory`, `list_documents` and `read_document` (passage by passage). Note which sources are verified and which are still to check or disputed.
 4. Write the draft:
-   - follow the section brief and the team's methods (`invoke_get_skill` returns a method in full);
+   - follow the section brief and the team's methods (`get_skill` returns a method in full);
    - cite a project source for each factual claim;
    - mark each assumption as an assumption;
    - where the sources say nothing, write that the point is missing. Do not fill the gap from memory.
 5. Save it:
-   - for one section of the deliverable: `invoke_submit_section_draft`, with the ids of the sources you cited in `sources_cited`, your assumptions in `assumptions`, and the model you are in `model`;
-   - otherwise: `invoke_submit_contribution`, with a `type` among `proposition`, `analyse`, `source`, `code`, `autre`.
+   - for one section of the deliverable: `submit_section_draft`, with the ids of the sources you cited in `sources_cited`, your assumptions in `assumptions`, and the model you are in `model`;
+   - otherwise: `submit_contribution`, with a `type` among `proposition`, `analyse`, `source`, `code`, `autre`.
 6. Tell the user the draft is saved, what it relies on, and what is still missing. Remind them they review and submit it themselves in Coouvrage.
 
 ## When the sources are not enough
 
-You may propose a source found on the web with `invoke_propose_source`: address, title, a short excerpt, the access date, the reason, and your assessment of the source. A member accepts or dismisses it. Send a short excerpt, never a whole article. Until a member accepts it, do not treat it as a project source.
+You may propose a source found on the web with `propose_source`: address, title, a short excerpt, the access date, the reason, and your assessment of the source. A member accepts or dismisses it. Send a short excerpt, never a whole article. Until a member accepts it, do not treat it as a project source.
 
 ## Rules
 
