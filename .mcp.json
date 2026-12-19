@@ -2,7 +2,7 @@
   "mcpServers": {
     "coouvrage": {
       "type": "http",
-      "url": "https://coouvrage.com/api/mcp"
+      "url": "https://coouvrage.com/api/mcp-plus"
     }
   }
 }

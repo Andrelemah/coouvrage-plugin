@@ -1,6 +1,6 @@
 ---
 name: project-update
-description: Give an update on a Coouvrage project - what changed, which decisions the team adopted, and what is waiting on the user (missions, reviews, open impacts). Use when the user asks for a status, a recap or a catch-up on a Coouvrage project, or says things like "fais le point sur mon projet Coouvrage", "quoi de neuf dans Coouvrage", "what changed in my Coouvrage project", "what is waiting for me in Coouvrage".
+description: Give an update on a Coouvrage project - what changed, which decisions the team adopted, and what is waiting on the user (missions, reviews, open impacts). Use when the user asks for a status, a recap or a catch-up on a Coouvrage project, or says things like "fais le point sur mon projet Coouvrage", "quoi de neuf dans Coouvrage", "what changed in my Coouvrage project", "what is waiting for me in Coouvrage", "montre-moi le tableau de mon projet", "show my project board".
 ---
 
 # Coouvrage project update
@@ -9,20 +9,21 @@ Coouvrage is a shared workspace where a team, each member's AI assistant and a n
 
 ## Before any call
 
-- Use the tools of the Coouvrage connector. Their names start with `invoke_`.
-- Every tool takes a `connection` argument: the user's connection code (it usually starts with `cvg_`). Look for it in the conversation or in the project instructions. If you have none, ask the user to create one in their Coouvrage project under Assistants > Connect my assistant (in French: Assistants > Connecter mon assistant) and to paste it here. Never repeat the code in a reply.
+- Use the tools of the Coouvrage connector. Their names are the ones below (`list_projects`, `get_project_context`…); some apps show them with a prefix such as `invoke_`.
+- No connection code is needed: you act with the rights the user granted when they authorized you on Coouvrage's "Authorize an assistant" page. If a tool still asks for a `connection` argument, the user is on the older connector: ask them to paste the code from their project's Assistants > Connect my assistant (in French: Assistants > Connecter mon assistant), and never repeat it in a reply.
 - If the Coouvrage tools are missing, tell the user to connect Coouvrage from this plugin's Connectors tab, then stop.
 
 ## Steps
 
-1. Call `invoke_list_projects`. If the user named a project, pick it. If several projects could match, ask which one. Do not guess.
-2. Call `invoke_get_project_context` for that project. It returns Milo's briefing, the project frame, the sources, the adopted decisions, the shared guidance and the team's methods. Read it in full the first time.
-3. Call `invoke_get_changes` with the date the user gave ("since Monday", "this week"). If they gave none, use the last seven days and say so.
+1. Call `list_projects`. If the user named a project, pick it. If several projects could match, ask which one. Do not guess.
+2. Call `get_project_context` for that project. It returns Milo's briefing, the project frame, the sources, the adopted decisions, the shared guidance and the team's methods. Read it in full the first time.
+3. Call `get_changes` with the date the user gave ("since Monday", "this week"). If they gave none, use the last seven days and say so.
 4. Check what is waiting on the user:
-   - `invoke_get_agent_missions` for missions entrusted to you;
-   - `invoke_get_review` for reviews assigned to the user;
-   - `invoke_list_impacts` for open impacts (what changed and what depends on it).
-5. Write the update.
+   - `get_agent_missions` for missions entrusted to you;
+   - `get_review` for reviews assigned to the user;
+   - `list_impacts` for open impacts (what changed and what depends on it).
+5. If a delegation is waiting for the user's answers, say so and offer `answer_agent_questions`: the user answers the agents' questions themselves, in a form or in Coouvrage. Never answer for them.
+6. Write the update. If the user asks to *see* the board, call `show_project_board`: apps that display MCP Apps show it as an interactive board (their tasks, reviews, open decisions, team room); do not repeat its content in full afterwards.
 
 ## What the update looks like
 

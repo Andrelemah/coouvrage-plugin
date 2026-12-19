@@ -11,17 +11,20 @@ Claude proposes. The people on your team decide.
 - **Project update**: "Give me an update on my Coouvrage project: what changed since Monday and what is waiting for me."
 - **Missions**: "Check my Coouvrage missions. Take the first one and hand in the result with your sources."
 - **Draft a contribution**: "Search the project's sources for acquisition costs, then draft a contribution for section 3 with citations."
+- **Project board**: "Show me the board of my Coouvrage project."
 - **Propose a decision or a task**: "Propose a decision to my team: do we ask for 15,000 $ or 30,000 $?"
 
 You can ask in French or in English.
 
 ## Set it up
 
-1. Add the plugin, then connect Coouvrage from the plugin's Connectors tab and sign in to your Coouvrage account.
-2. In your Coouvrage project, open Assistants, then Connect my assistant. Choose a name, the tools you allow and how long the connection stays valid.
-3. Copy the connection code. It is shown only once. Give it to Claude at the start of the conversation or in your project instructions.
+1. Add the plugin, then connect Coouvrage from the plugin's Connectors tab.
+2. Sign in to your Coouvrage account if asked, then choose **Authorize** on Coouvrage's "Authorize an assistant" page. It shows what Claude will be able to read and propose, and what it will never do.
+3. That's it: no code to copy. A connection named "Claude · connexion directe" appears in the Assistants tab of Coouvrage, where you choose the tools it may use, read its activity and revoke it at any time.
 
 You need a Coouvrage account and at least one project you are a member of. Connecting a personal assistant is included in every Coouvrage plan, including the free one.
+
+In apps that support them, Claude can also show your project board in the conversation and ask you the agents' questions in a short form: you answer, never Claude.
 
 ## What Claude cannot do
 
